@@ -32,7 +32,9 @@ DataTable.ext.buttons.searchBuilder = {
 			topGroup.dom.container.trigger('dtsb-redrawContents-noDraw');
 		}
 		if (topGroup.s.criteria.length === 0) {
-			Dom.s('.' + Group.classes.add.replace(/ /g, '.')).trigger('click');
+			// The top group's own button - a document selector can't see into a
+			// shadow root and would click the buttons of other instances
+			topGroup.dom.add.trigger('click');
 		}
 	},
 	config: {},
